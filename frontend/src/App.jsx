@@ -31,12 +31,10 @@ function Header() {
 
 function InputSection({ onAnalyze, loading }) {
   const [url, setUrl] = useState('')
-  const [token, setToken] = useState('')
-  const [showToken, setShowToken] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (url.trim()) onAnalyze(url.trim(), token.trim())
+    if (url.trim()) onAnalyze(url.trim())
   }
 
   return (
@@ -63,27 +61,6 @@ function InputSection({ onAnalyze, loading }) {
               disabled={loading || !url.trim()}
             >
               {loading ? <><span className="spinner" /> Analyzing…</> : <><span>🔍</span> Analyze</>}
-            </button>
-          </div>
-          <div className="token-row">
-            <span className="token-label">Optional GitHub Token</span>
-            <input
-              id="github-token-input"
-              className="token-input"
-              type={showToken ? 'text' : 'password'}
-              placeholder="ghp_xxxx… (for private repos & higher rate limits)"
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              disabled={loading}
-              autoComplete="off"
-            />
-            <button
-              type="button"
-              className="btn-copy"
-              onClick={() => setShowToken(!showToken)}
-              style={{ padding: '6px 12px', fontSize: '0.75rem' }}
-            >
-              {showToken ? '🙈 Hide' : '👁 Show'}
             </button>
           </div>
         </form>
@@ -407,7 +384,7 @@ export default function App() {
   const [error, setError] = useState(null)
   const [result, setResult] = useState(null)
 
-  const handleAnalyze = async (repoUrl, token) => {
+  const handleAnalyze = async (repoUrl) => {
     setLoading(true)
     setError(null)
     setResult(null)
@@ -418,7 +395,6 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           repo_url: repoUrl,
-          ...(token ? { github_token: token } : {}),
         }),
       })
 
@@ -451,7 +427,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container">
-          Built with ❤️ using <a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener noreferrer">FastAPI</a>,{' '}
+          Built using <a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener noreferrer">FastAPI</a>,{' '}
           <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a> &{' '}
           <a href="https://huggingface.co/facebook/bart-large-cnn" target="_blank" rel="noopener noreferrer">HuggingFace BART</a>
         </div>

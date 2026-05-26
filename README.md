@@ -94,10 +94,6 @@ Health check endpoint.
 - ✅ **Should I Use This?** — Pros/cons based on stars, maintenance, and code quality signals
 - 📋 **Copy Results** — Export full JSON to clipboard
 
-## GitHub Token (Optional)
-
-Without a token, GitHub allows ~60 API requests/hour. With a token, this increases to 5,000/hour. Create one at [github.com/settings/tokens](https://github.com/settings/tokens) (no permissions needed for public repos).
-
 ## License
 
 MIT
